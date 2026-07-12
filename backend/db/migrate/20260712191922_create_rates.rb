@@ -10,6 +10,6 @@ class CreateRates < ActiveRecord::Migration[7.2]
 
       t.timestamps
     end
-    add_index :rates, [:garage_id, :active]
+    add_index :rates, [ :garage_id, :active ]
   end
 end

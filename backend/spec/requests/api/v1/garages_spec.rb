@@ -30,7 +30,7 @@ RSpec.describe "Api::V1::Garages", type: :request do
       expect(response).to have_http_status(:ok)
       body = response.parsed_body
       expect(body["rates"].first["hourly_cents"]).to eq(300)
-      expect(body["active_sessions"].map { |s| s["id"] }).to eq([session.id])
+      expect(body["active_sessions"].map { |s| s["id"] }).to eq([ session.id ])
     end
 
     it "responde 404 con shape de error consistente si no existe" do

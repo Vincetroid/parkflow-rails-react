@@ -24,10 +24,10 @@ end
 
 # Autos actualmente estacionados (sesiones activas)
 [
-  [downtown, vehicles[0], 2.5],
-  [downtown, vehicles[1], 0.4],
-  [airport,  vehicles[2], 26.0], # lleva más de un día: probará el tope diario al salir
-  [stadium,  vehicles[3], 1.2]
+  [ downtown, vehicles[0], 2.5 ],
+  [ downtown, vehicles[1], 0.4 ],
+  [ airport,  vehicles[2], 26.0 ], # lleva más de un día: probará el tope diario al salir
+  [ stadium,  vehicles[3], 1.2 ]
 ].each do |garage, vehicle, hours_ago|
   ParkingSession.create!(garage: garage, vehicle: vehicle, entered_at: hours_ago.hours.ago)
 end
@@ -35,10 +35,10 @@ end
 # Historial: sesiones ya cobradas (el monto lo calcula el mismo FeeCalculator
 # de producción — los seeds también respetan las reglas de negocio).
 [
-  [downtown, vehicles[4], 8.0, 3.0],
-  [airport,  vehicles[5], 30.0, 26.0],
-  [stadium,  vehicles[6], 6.0, 4.0],
-  [downtown, vehicles[7], 26.0, 2.0]
+  [ downtown, vehicles[4], 8.0, 3.0 ],
+  [ airport,  vehicles[5], 30.0, 26.0 ],
+  [ stadium,  vehicles[6], 6.0, 4.0 ],
+  [ downtown, vehicles[7], 26.0, 2.0 ]
 ].each do |garage, vehicle, started_hours_ago, duration_hours|
   entered = started_hours_ago.hours.ago
   exited  = entered + duration_hours.hours

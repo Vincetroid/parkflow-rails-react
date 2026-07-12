@@ -25,7 +25,7 @@ class FeeCalculator
     return billable_hours * rate.hourly_cents if rate.daily_max_cents.nil?
 
     full_days, remainder_hours = billable_hours.divmod(HOURS_PER_DAY)
-    remainder_cents = [remainder_hours * rate.hourly_cents, rate.daily_max_cents].min
+    remainder_cents = [ remainder_hours * rate.hourly_cents, rate.daily_max_cents ].min
 
     full_days * rate.daily_max_cents + remainder_cents
   end
@@ -37,6 +37,6 @@ class FeeCalculator
   # Hora o fracción: redondeo SIEMPRE hacia arriba, mínimo 1.
   def billable_hours
     minutes = ((exit_time - session.entered_at) / MINUTES_PER_HOUR).ceil
-    [(minutes / MINUTES_PER_HOUR.to_f).ceil, 1].max
+    [ (minutes / MINUTES_PER_HOUR.to_f).ceil, 1 ].max
   end
 end

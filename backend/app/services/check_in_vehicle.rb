@@ -17,7 +17,7 @@ class CheckInVehicle
   end
 
   def call
-    return Result.new(session: nil, errors: ["license_plate es requerido"]) if license_plate.blank?
+    return Result.new(session: nil, errors: [ "license_plate es requerido" ]) if license_plate.blank?
 
     # find_or_create_by: la placa ya normalizada (modelo) actúa de identidad.
     vehicle = Vehicle.find_or_create_by(license_plate: license_plate) { |v| v.ev = ev }

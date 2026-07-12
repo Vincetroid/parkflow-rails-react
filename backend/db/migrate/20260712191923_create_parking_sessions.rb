@@ -12,6 +12,6 @@ class CreateParkingSessions < ActiveRecord::Migration[7.2]
     end
     # La query más frecuente del sistema es "sesiones activas de un garage"
     # (ocupación en vivo): índice compuesto a la medida.
-    add_index :parking_sessions, [:garage_id, :status]
+    add_index :parking_sessions, [ :garage_id, :status ]
   end
 end

@@ -29,12 +29,12 @@ class CheckOutVehicle
     end
 
     if already_completed
-      Result.new(session: session, errors: ["La sesión ya fue cerrada"], conflict: true)
+      Result.new(session: session, errors: [ "La sesión ya fue cerrada" ], conflict: true)
     else
       Result.new(session: session, errors: [], conflict: false)
     end
   rescue ArgumentError => e
-    Result.new(session: session, errors: [e.message], conflict: false)
+    Result.new(session: session, errors: [ e.message ], conflict: false)
   end
 
   private
