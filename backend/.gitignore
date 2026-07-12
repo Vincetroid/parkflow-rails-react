@@ -1,0 +1,24 @@
+# Ver https://help.github.com/articles/ignoring-files para más sobre .gitignore
+
+# Dependencias vendorizadas
+/.bundle
+
+# Logs y archivos temporales
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+!/tmp/pids
+/tmp/pids/*
+!/tmp/pids/.keep
+
+# Storage: aquí viven las bases SQLite y uploads de ActiveStorage
+/storage/*
+!/storage/.keep
+/db/*.sqlite3
+/db/*.sqlite3-*
+
+# NUNCA commitear la llave que descifra las credentials
+/config/master.key
+
+.DS_Store

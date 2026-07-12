@@ -1,0 +1,237 @@
+:root {
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --ink-muted: #64748b;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --track: #e2e8f0;
+  --accent: #1d4ed8;
+  /* Colores de ESTADO (reservados): siempre acompañados del valor en texto */
+  --status-ok: #15803d;
+  --status-warning: #b45309;
+  --status-critical: #b91c1c;
+}
+
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: -0.02em;
+}
+
+.app-header p {
+  margin: 4px 0 24px;
+  color: var(--ink-muted);
+}
+
+/* ---- Cards de garage ---- */
+
+.garage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.garage-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.garage-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.garage-address {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.meter {
+  height: 8px;
+  background: var(--track);
+  border-radius: 4px;
+  margin: 12px 0 8px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.meter-ok { background: var(--status-ok); }
+.meter-warning { background: var(--status-warning); }
+.meter-critical { background: var(--status-critical); }
+
+.garage-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.stat-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label { color: var(--ink-soft); }
+.stat-spacer { flex: 1; }
+
+.garage-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* ---- Panels: formulario y tabla ---- */
+
+.columns {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .columns { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+
+.panel label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+.panel input:not([type='checkbox']),
+.panel select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.panel label.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel button {
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.panel button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.panel button.secondary {
+  color: var(--accent);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 5px 10px;
+  font-weight: 500;
+}
+
+/* ---- Tabla ---- */
+
+.table-scroll { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  font-weight: 600;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+td.plate {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Mensajes ---- */
+
+.error-box {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: var(--status-critical);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+}
+
+.receipt-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: var(--status-ok);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+}
+
+.empty {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.app-footer {
+  margin-top: 32px;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
