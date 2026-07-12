@@ -67,3 +67,9 @@ curl -X POST http://localhost:3000/api/v1/parking_sessions \
 ## El dashboard
 
 Cards de ocupación en vivo por garage (verde/ámbar/rojo según el porcentaje), formulario de check-in y tabla de sesiones activas con checkout que muestra el cobro calculado por el backend.
+
+## Licencia
+
+Código bajo licencia [MIT](LICENSE) — úsalo, cópialo y modifícalo libremente, sin garantías.
+
+FlashParking® y las marcas mencionadas pertenecen a sus respectivos dueños; este es un proyecto educativo independiente que solo usa la industria del parking como caso de estudio, sin afiliación, respaldo ni uso de código o material de dicha empresa.
